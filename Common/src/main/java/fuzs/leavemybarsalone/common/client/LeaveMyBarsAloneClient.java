@@ -3,9 +3,8 @@ package fuzs.leavemybarsalone.common.client;
 import fuzs.leavemybarsalone.common.LeaveMyBarsAlone;
 import fuzs.leavemybarsalone.common.config.ClientConfig;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.GuiLayersContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.HudLayersContext;
 import fuzs.puzzleslib.common.api.client.gui.v2.ScreenHelper;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -16,10 +15,10 @@ public class LeaveMyBarsAloneClient implements ClientModConstructor {
     public static final Identifier FOOD_LEVEL_GUI_LAYER = LeaveMyBarsAlone.id("food_level");
 
     @Override
-    public void onRegisterGuiLayers(GuiLayersContext context) {
-        context.registerGuiLayer(FOOD_LEVEL_GUI_LAYER,
-                GuiLayersContext.VEHICLE_HEALTH,
-                (GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) -> {
+    public void onRegisterHudLayers(HudLayersContext context) {
+        context.registerHudLayer(FOOD_LEVEL_GUI_LAYER,
+                HudLayersContext.VEHICLE_HEALTH,
+                (GuiGraphicsExtractor guiGraphics) -> {
                     if (LeaveMyBarsAlone.CONFIG.get(ClientConfig.class).foodLevel) {
                         Hud hud = Minecraft.getInstance().gui.hud;
                         int vehicleMaxHearts = hud.getVehicleMaxHearts(hud.getPlayerVehicleWithHealth());
@@ -34,7 +33,7 @@ public class LeaveMyBarsAloneClient implements ClientModConstructor {
                         }
                     }
                 });
-        context.addRightStatusBarHeightProvider(FOOD_LEVEL_GUI_LAYER, (Player player) -> {
+        context.addRightHeightProvider(FOOD_LEVEL_GUI_LAYER, (Player player) -> {
             if (LeaveMyBarsAlone.CONFIG.get(ClientConfig.class).foodLevel) {
                 Hud hud = Minecraft.getInstance().gui.hud;
                 int vehicleMaxHearts = hud.getVehicleMaxHearts(hud.getPlayerVehicleWithHealth());
