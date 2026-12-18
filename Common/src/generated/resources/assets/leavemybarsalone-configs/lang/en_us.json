@@ -1,0 +1,11 @@
+{
+  "leavemybarsalone.configuration.option.leavemybarsalone.client.toml.experience_bar": "Experience Bar",
+  "leavemybarsalone.configuration.option.leavemybarsalone.client.toml.experience_bar.button": "Edit",
+  "leavemybarsalone.configuration.option.leavemybarsalone.client.toml.experience_bar.tooltip": "§eRender experience bar when not jumping with a mount.§r\n§6Default Value: true§r",
+  "leavemybarsalone.configuration.option.leavemybarsalone.client.toml.food_level": "Food Level",
+  "leavemybarsalone.configuration.option.leavemybarsalone.client.toml.food_level.button": "Edit",
+  "leavemybarsalone.configuration.option.leavemybarsalone.client.toml.food_level.tooltip": "§eRender food bar when riding a mount.§r\n§6Default Value: true§r",
+  "leavemybarsalone.configuration.section.leavemybarsalone.client.toml": "%s Client Settings",
+  "leavemybarsalone.configuration.section.leavemybarsalone.client.toml.title": "%s Client Configuration",
+  "leavemybarsalone.configuration.title": "%s Configuration"
+}
